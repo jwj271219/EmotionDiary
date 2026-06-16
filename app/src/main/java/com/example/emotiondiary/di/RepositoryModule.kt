@@ -1,0 +1,26 @@
+package com.example.emotiondiary.di
+
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import com.example.repository.DiaryRepository
+import com.example.repository.DiaryRepositoryImpl
+import com.example.repository.EmotionRepository
+import com.example.repository.EmotionRepositoryImpl
+
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    abstract fun bindDiaryRepository(
+        diaryRepository: DiaryRepositoryImpl
+    ): DiaryRepository
+
+    @Binds
+    abstract fun bindEmotionRepository(
+        emotionRepository: EmotionRepositoryImpl
+    ): EmotionRepository
+}
