@@ -1,26 +1,25 @@
 package com.example.style.component
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.style.theme.AppTheme
-import androidx.compose.material3.Text
 import androidx.compose.ui.res.painterResource
-import com.example.style.icon.AppIcons.arrowLeft
-import androidx.compose.material3.Icon
-import com.example.style.theme.imageGrey
-import com.example.style.theme.backgroundBlue
-import androidx.compose.foundation.layout.size
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.IconButton
-import androidx.compose.foundation.layout.WindowInsets
+import com.example.style.icon.AppIcons.arrowLeft
+import com.example.style.theme.AppTheme
+import com.example.style.theme.backgroundBlue
+import com.example.style.theme.imageGrey
 
 
 @OptIn(ExperimentalMaterial3Api::class)

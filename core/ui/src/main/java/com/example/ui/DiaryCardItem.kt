@@ -3,20 +3,25 @@ package com.example.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.material3.Card
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.style.theme.AppTheme
-import androidx.compose.foundation.layout.fillMaxWidth
 import com.example.style.theme.outLineGrey
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 
 
 @Composable
@@ -79,28 +84,30 @@ fun DiaryCardItem(
 
 
 
-//@Composable
-//fun DiaryCardVariant(
-//    emotionName: String,
-//    modifier: Modifier = Modifier,
-//    onClick: () -> Unit,
-//){
-//    Button(
-//        onClick = onClick,
-//        shape = RoundedCornerShape(8.dp),
-//        colors = ButtonDefaults.buttonColors(
-//            containerColor = Color.White,
-//        ),
-//        border = BorderStroke(1.dp, outLineGrey),
-//        contentPadding = PaddingValues(),
-//        modifier = modifier.fillMaxWidth()
-//    ){
-//        Text(
-//            text = emotionName,
-//            style = MaterialTheme.typography.bodySmall,
-//        )
-//    }
-//}
+@Composable
+fun DiaryCardVariant(
+    emotionName: String,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit = {},
+){
+    Box(
+        modifier = Modifier
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .border(1.dp, outLineGrey, RoundedCornerShape(8.dp)),
+        contentAlignment = Alignment.Center
+    ){
+        Text(
+            modifier = Modifier.padding(vertical = 8.dp),
+            text = emotionName,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
 
 
 
@@ -132,13 +139,13 @@ fun DiaryCardItemPreview() {
     }
 }
 
-//@Preview
-//@Composable
-//fun DiaryCardVariantPreView(){
-//    AppTheme{
-//        DiaryCardVariant(
-//            emotionName = "기쁨",
-//            onClick = {}
-//        )
-//    }
-//}
+@Preview
+@Composable
+fun DiaryCardVariantPreView(){
+    AppTheme{
+        DiaryCardVariant(
+            emotionName = "기쁨",
+            onClick = {}
+        )
+    }
+}

@@ -1,11 +1,11 @@
 package com.example.repository
 
-import jakarta.inject.Inject
 import com.example.database.dao.EmotionDao
 import com.example.database.model.asEntity
 import com.example.database.model.asExternalModel
 import com.example.model.Emotion
 import com.example.model.EmotionCategory
+import jakarta.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

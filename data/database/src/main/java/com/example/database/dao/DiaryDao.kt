@@ -1,16 +1,16 @@
 package com.example.database.dao
 
+import androidx.paging.PagingSource
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.example.database.model.DiaryEntity
-import kotlinx.coroutines.flow.Flow
-import androidx.room.Update
-import com.example.model.Diary
-import androidx.paging.PagingSource
 import androidx.room.Transaction
+import androidx.room.Update
+import com.example.database.model.DiaryEntity
 import com.example.database.model.DiaryWithDiaryCardsEntity
+import com.example.model.Satisfaction
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface DiaryDao {
@@ -60,4 +60,8 @@ interface DiaryDao {
     suspend fun getRandomDiaries(
         satisfaction: Int?,
     ): List<DiaryWithDiaryCardsEntity>
+
+
+    @Query("SELECT satisfaction FROM diary WHERE date = :date")
+    suspend fun getDiarySatisfactionByDate(date: String): Satisfaction
 }

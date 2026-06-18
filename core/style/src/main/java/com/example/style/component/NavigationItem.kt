@@ -1,26 +1,25 @@
 package com.example.style.component
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.style.icon.AppIcons
+import com.example.style.theme.AppTheme
 import com.example.style.theme.bottomBarBlue
 import com.example.style.theme.bottomBarImageGrey
-import com.example.style.theme.AppTheme
-import androidx.compose.material3.Icon
-import androidx.compose.ui.res.painterResource
-import com.example.style.icon.AppIcons
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.material3.NavigationBarDefaults
-import androidx.compose.foundation.layout.WindowInsets
 
 @Composable
 fun RowScope.AppNavigationBarItem(

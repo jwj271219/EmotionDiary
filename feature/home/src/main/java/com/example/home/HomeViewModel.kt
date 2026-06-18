@@ -2,15 +2,16 @@ package com.example.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.model.EmotionGuide
+import com.example.model.Satisfaction
+import com.example.repository.DiaryRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.time.LocalDate
 import kotlinx.coroutines.flow.update
-import com.example.repository.DiaryRepository
 import kotlinx.coroutines.launch
-import com.example.model.Satisfaction
-import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.YearMonth
 import javax.inject.Inject
 
@@ -18,6 +19,7 @@ import javax.inject.Inject
 data class HomeUiState(
     val currentYearMonth: YearMonth = YearMonth.now(),
     val dateCell: List<DateCellUiState> = emptyList(),
+    val recommendEmotionGuide: EmotionGuide = emotionGuideList.random(),
 )
 
 data class DateCellUiState(
@@ -32,12 +34,16 @@ class HomeViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
-    //달력에 만족도 아이콘
-    fun loadCellIcon(currentYearMonth: YearMonth) {
-        val startDate = currentYearMonth.atDay(1).toString()
-        val endDate = currentYearMonth.atEndOfMonth().toString()
+    private var loadCellIconJob: Job? = null
 
-        viewModelScope.launch {
+    //달력에 만족도 아이콘
+    fun loadCellIcon() {
+        loadCellIconJob?.cancel()
+
+        val startDate = uiState.value.currentYearMonth.atDay(1).toString()
+        val endDate = uiState.value.currentYearMonth.atEndOfMonth().toString()
+
+        loadCellIconJob = viewModelScope.launch {
             diaryRepository.getDiaryByDateRange(startDate, endDate)
                 .collect { list ->
                     val uiStates = list.map {
@@ -67,7 +73,21 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    fun updateCurrentYearMonth(yearMonth: YearMonth) {
+        _uiState.update { currentState ->
+            currentState.copy(currentYearMonth = yearMonth)
+        }
+        loadCellIcon()
+    }
+
+    fun updateRecommendEmotionGuide() {
+        _uiState.update { currentState ->
+            currentState.copy(recommendEmotionGuide = emotionGuideList.random())
+        }
+    }
+
+
     init {
-        loadCellIcon(YearMonth.now())
+        loadCellIcon()
     }
 }

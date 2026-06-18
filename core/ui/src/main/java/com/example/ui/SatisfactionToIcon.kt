@@ -1,7 +1,7 @@
 package com.example.ui
 
-import com.example.style.icon.AppIcons
 import com.example.model.Satisfaction
+import com.example.style.icon.AppIcons
 
 fun Satisfaction.toIcon(): Int {
     return when (this) {

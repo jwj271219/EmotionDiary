@@ -1,6 +1,7 @@
 package com.example.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,12 +29,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.example.style.component.DateCell
 import com.example.style.icon.AppIcons
-import com.example.style.theme.bottomBarBlue
-import com.example.style.theme.outLineGrey
-import java.time.YearMonth
-import java.time.LocalDate
 import com.example.style.theme.AppTheme
 import com.example.style.theme.backgroundBlue
+import com.example.style.theme.bottomBarBlue
+import com.example.style.theme.outLineGrey
+import java.time.LocalDate
+import java.time.YearMonth
 
 @Composable
 fun Calendar(
@@ -41,15 +43,35 @@ fun Calendar(
     endDate: LocalDate? = null,
     onDateClick: (LocalDate) -> Unit = {},
     onMonthClick: () -> Unit = {},
-    dateCellContent: @Composable (LocalDate) -> Unit = {}
+    dateCellContent: @Composable (LocalDate) -> Unit = {},
+    onSwipeNext: () -> Unit,
+    onSwipePrev: () -> Unit,
 ){
     val startIndex = currentYearMonth.atDay(1).dayOfWeek.value%7
     val dateCount = currentYearMonth.lengthOfMonth()
     val todayDate = LocalDate.now()
 
 
-
-    Column {
+    Column(
+        modifier = Modifier.pointerInput(currentYearMonth) {
+            var dragAmount = 0f
+            detectHorizontalDragGestures(
+                onDragStart = {
+                    dragAmount = 0f
+                },
+                onHorizontalDrag = { _, drag ->
+                    dragAmount += drag
+                },
+                onDragEnd = {
+                    when {
+                        dragAmount > 80f -> onSwipePrev()
+                        dragAmount < -80f -> onSwipeNext()
+                    }
+                    dragAmount = 0f
+                }
+            )
+        }
+    ){
         Text(
             text = "${currentYearMonth.year}",
             style = MaterialTheme.typography.bodySmall,
@@ -159,6 +181,10 @@ private fun CalendarPreview(){
     AppTheme{
         Calendar(
             currentYearMonth = YearMonth.now(),
+            onDateClick = {},
+            onMonthClick = {},
+            onSwipeNext = {},
+            onSwipePrev = {},
         )
     }
 }

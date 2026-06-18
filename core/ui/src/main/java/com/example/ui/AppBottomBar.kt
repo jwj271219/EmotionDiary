@@ -1,22 +1,21 @@
 package com.example.ui
 
-import com.example.style.component.AppNavigationBarItem
-import androidx.compose.runtime.Composable
-import com.example.style.component.AppNavigationBar
-import com.example.style.icon.AppIcons
-import androidx.compose.material3.Icon
-import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.style.component.AppNavigationBar
+import com.example.style.component.AppNavigationBarItem
+import com.example.style.icon.AppIcons
 import com.example.style.theme.AppTheme
 import com.example.style.theme.imageGrey
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.border
-import androidx.compose.material3.FloatingActionButtonDefaults
 
 @Composable
 fun AppBottomBar(

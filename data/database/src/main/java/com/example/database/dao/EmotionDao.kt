@@ -1,11 +1,11 @@
 package com.example.database.dao
 
 import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.example.database.model.EmotionEntity
 import kotlinx.coroutines.flow.Flow
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 
 @Dao
 interface EmotionDao {

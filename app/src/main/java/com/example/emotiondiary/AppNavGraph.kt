@@ -1,20 +1,19 @@
 package com.example.emotiondiary
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.diaryscroll.DiaryScrollScreen
 import com.example.edit.EditScreen
 import com.example.home.HomeScreen
-import com.example.model.Satisfaction
-import com.example.diaryscroll.DiaryScrollScreen
-import androidx.compose.ui.Modifier
+
 const val HOME_ROUTE = "home"
-const val EDIT_ROUTE = "edit/{date}/{satisfaction}"
+const val EDIT_ROUTE = "edit/{date}?emotionName={emotionName}"
 const val DIARY_SCROLL_ROUTE = "diaryScroll"
 const val SUMMARY_ROUTE = "summary"
 const val SETTING_ROUTE = "setting"
@@ -32,8 +31,12 @@ fun AppNavGraph(
     ) {
         composable(HOME_ROUTE) {
             HomeScreen(
-                onNavigateToEdit = { date, satisfaction ->
-                    navController.navigate("edit/$date/${satisfaction}")
+                onNavigateToEdit = { date, emotionName ->
+                    val encodedEmotionName = Uri.encode(emotionName.orEmpty())
+
+                    navController.navigate(
+                        "edit/$date?emotionName=$encodedEmotionName"
+                    )
                 }
             )
         }
@@ -41,18 +44,21 @@ fun AppNavGraph(
             route = EDIT_ROUTE,
             arguments = listOf(
                 navArgument("date") { type = NavType.StringType },
-                navArgument("satisfaction") { type = NavType.StringType },
+                navArgument("emotionName") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                },
             )
         ) { backStackEntry ->
             val date = backStackEntry.arguments?.getString("date").orEmpty()
-            val satisfaction = backStackEntry.arguments
-                ?.getString("satisfaction")
-                ?.let { Satisfaction.valueOf(it) }
-                ?: Satisfaction.NORMAL
+            val selectedEmotion = backStackEntry.arguments
+                ?.getString("emotionName")
+                ?.takeIf { it.isNotEmpty() }
 
             EditScreen(
                 date = date,
-                satisfaction = satisfaction,
+                selectedEmotion = selectedEmotion,
                 onNavigateToHome = {
                     navController.navigate(route = HOME_ROUTE) {
                         popUpTo(HOME_ROUTE) {

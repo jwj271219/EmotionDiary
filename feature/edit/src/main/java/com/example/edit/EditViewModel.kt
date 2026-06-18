@@ -2,18 +2,18 @@ package com.example.edit
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.model.DiaryCard
+import com.example.model.Emotion
+import com.example.model.EmotionCategory
+import com.example.model.Satisfaction
+import com.example.repository.DiaryRepository
+import com.example.repository.EmotionRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import com.example.repository.DiaryRepository
-import com.example.repository.EmotionRepository
-import com.example.model.EmotionCategory
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.model.Emotion
-import com.example.model.DiaryCard
-import com.example.model.Satisfaction
-import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 data class EditUiState(
@@ -47,9 +47,15 @@ class EditViewModel @Inject constructor(
 
 
     //일기 불러오기
-    fun loadDiary(date: String, satisfaction: Satisfaction) {
+    fun loadDiary(date: String, selectedEmotion: String?) {
         viewModelScope.launch {
-            val cards = diaryRepository.getDiaryCardsByDate(date)
+            val cards = if (selectedEmotion != null) {
+                diaryRepository.createDiaryCard(selectedEmotion, date)
+                diaryRepository.getDiaryCardsByDate(date)
+            } else {
+                diaryRepository.getDiaryCardsByDate(date)
+            }
+            val satisfaction = diaryRepository.getDiarySatisfactionByDate(date)
 
             _uiState.update { currentState ->
                 currentState.copy(
@@ -148,7 +154,7 @@ class EditViewModel @Inject constructor(
 
 
     //일기 저장
-    fun saveDiary() {
+    fun saveDiary(onComplete: () -> Unit) {
         val state = uiState.value
         viewModelScope.launch {
             diaryRepository.saveDiary(
@@ -156,6 +162,7 @@ class EditViewModel @Inject constructor(
                 satisfaction = state.satisfaction,
                 diaryCards = state.diaryCards
             )
+            onComplete()
         }
     }
 

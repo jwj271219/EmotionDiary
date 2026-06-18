@@ -1,13 +1,13 @@
 package com.example.emotiondiary.di
 
-import dagger.Binds
-import dagger.Module
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import com.example.repository.DiaryRepository
 import com.example.repository.DiaryRepositoryImpl
 import com.example.repository.EmotionRepository
 import com.example.repository.EmotionRepositoryImpl
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 
 
 @Module

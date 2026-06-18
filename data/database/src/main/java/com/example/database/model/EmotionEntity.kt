@@ -1,8 +1,8 @@
 package com.example.database.model
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room.ColumnInfo
 import com.example.model.Emotion
 import com.example.model.EmotionCategory
 

@@ -21,6 +21,7 @@
             <option value="$PROJECT_DIR$/feature/diaryScroll" />
             <option value="$PROJECT_DIR$/feature/edit" />
             <option value="$PROJECT_DIR$/feature/home" />
+            <option value="$PROJECT_DIR$/feature/summary" />
           </set>
         </option>
       </GradleProjectSettings>

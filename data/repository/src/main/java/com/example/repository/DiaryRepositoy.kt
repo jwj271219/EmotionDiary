@@ -1,22 +1,20 @@
 package com.example.repository
 
-import android.icu.text.StringSearch
-import com.example.database.dao.DiaryCardDao
-import jakarta.inject.Inject
-import com.example.database.dao.DiaryDao
-import com.example.database.model.DiaryEntity
-import com.example.database.model.asEntity
-import com.example.model.Diary
-import com.example.model.Satisfaction
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
-import com.example.database.model.asExternalModel
-import com.example.model.DiaryCard
-import androidx.paging.PagingData
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import androidx.paging.map
+import com.example.database.dao.DiaryCardDao
+import com.example.database.dao.DiaryDao
+import com.example.database.model.asEntity
+import com.example.database.model.asExternalModel
+import com.example.model.Diary
+import com.example.model.DiaryCard
+import com.example.model.Satisfaction
 import com.example.model.SortOrder
+import jakarta.inject.Inject
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 interface DiaryRepository {
     fun getDiaryByDateRange(startDate: String, endDate: String): Flow<List<Diary>>
@@ -29,6 +27,7 @@ interface DiaryRepository {
     suspend fun deleteDiaryCard(cardId: Long)
     fun getDiariesPaged(sortOrder: SortOrder, satisfaction: Satisfaction?, searchQuery: String): Flow<PagingData<Diary>>
     suspend fun getRandomDiaries(satisfaction: Satisfaction?): List<Diary>
+    suspend fun getDiarySatisfactionByDate(date: String): Satisfaction
 }
 
 class DiaryRepositoryImpl @Inject constructor(
@@ -137,4 +136,10 @@ class DiaryRepositoryImpl @Inject constructor(
             entity.asExternalModel()
         }
     }
+
+
+    override suspend fun getDiarySatisfactionByDate(date: String): Satisfaction {
+        return diaryDao.getDiarySatisfactionByDate(date)
+    }
+
 }

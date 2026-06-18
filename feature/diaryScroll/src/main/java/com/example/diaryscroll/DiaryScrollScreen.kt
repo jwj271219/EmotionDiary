@@ -12,22 +12,28 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -44,17 +50,6 @@ import com.example.style.theme.backgroundBlue
 import com.example.ui.CollapsibleBar
 import com.example.ui.DiaryItem
 import com.example.ui.toIcon
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.IconButton
-import androidx.compose.ui.draw.blur
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.key
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.style.theme.AppTheme
 
 @Composable
 fun DiaryScrollScreen(
@@ -205,18 +200,18 @@ internal fun DiaryScrollScreen(
                                                 showSatisfactionList = true
                                             }
                                         )
-                                        .size(44.dp)
+                                        .width(44.dp)
                                 ) {
                                     if (diaryScrollUiState.filteredSatisfaction == null) {
                                         Icon(
-                                            modifier = Modifier.size(36.dp),
+                                            modifier = Modifier.width(36.dp),
                                             painter = painterResource(AppIcons.satisfaction0),
                                             contentDescription = null,
                                             tint = Color.Unspecified
                                         )
                                     } else {
                                         Icon(
-                                            modifier = Modifier.size(36.dp),
+                                            modifier = Modifier.width(36.dp),
                                             painter = painterResource(diaryScrollUiState.filteredSatisfaction.toIcon()),
                                             contentDescription = null,
                                             tint = Color.Unspecified
@@ -242,10 +237,10 @@ internal fun DiaryScrollScreen(
                                                             null
                                                         )
                                                     })
-                                                    .size(44.dp)
+                                                    .width(44.dp)
                                             ) {
                                                 Icon(
-                                                    modifier = Modifier.size(36.dp),
+                                                    modifier = Modifier.width(36.dp),
                                                     painter = painterResource(AppIcons.satisfaction0),
                                                     contentDescription = null,
                                                     tint = Color.Unspecified
@@ -258,10 +253,10 @@ internal fun DiaryScrollScreen(
                                                             Satisfaction.VERY_GOOD
                                                         )
                                                     })
-                                                    .size(44.dp)
+                                                    .width(44.dp)
                                             ) {
                                                 Icon(
-                                                    modifier = Modifier.size(36.dp),
+                                                    modifier = Modifier.width(36.dp),
                                                     painter = painterResource(AppIcons.satisfaction5),
                                                     contentDescription = null,
                                                     tint = Color.Unspecified
@@ -274,10 +269,10 @@ internal fun DiaryScrollScreen(
                                                             Satisfaction.GOOD
                                                         )
                                                     })
-                                                    .size(44.dp)
+                                                    .width(44.dp)
                                             ) {
                                                 Icon(
-                                                    modifier = Modifier.size(36.dp),
+                                                    modifier = Modifier.width(36.dp),
                                                     painter = painterResource(AppIcons.satisfaction4),
                                                     contentDescription = null,
                                                     tint = Color.Unspecified
@@ -293,10 +288,10 @@ internal fun DiaryScrollScreen(
                                                             Satisfaction.NORMAL
                                                         )
                                                     })
-                                                    .size(44.dp)
+                                                    .width(44.dp)
                                             ){
                                                 Icon(
-                                                    modifier = Modifier.size(36.dp),
+                                                    modifier = Modifier.width(36.dp),
                                                     painter = painterResource(AppIcons.satisfaction3),
                                                     contentDescription = null,
                                                     tint = Color.Unspecified
@@ -309,10 +304,10 @@ internal fun DiaryScrollScreen(
                                                             Satisfaction.BAD
                                                         )
                                                     })
-                                                    .size(44.dp)
+                                                    .width(44.dp)
                                             ){
                                                 Icon(
-                                                    modifier = Modifier.size(36.dp),
+                                                    modifier = Modifier.width(36.dp),
                                                     painter = painterResource(AppIcons.satisfaction2),
                                                     contentDescription = null,
                                                     tint = Color.Unspecified
@@ -325,10 +320,10 @@ internal fun DiaryScrollScreen(
                                                             Satisfaction.VERY_BAD
                                                         )
                                                     })
-                                                    .size(44.dp)
+                                                    .width(44.dp)
                                             ){
                                                 Icon(
-                                                    modifier = Modifier.size(36.dp),
+                                                    modifier = Modifier.width(36.dp),
                                                     painter = painterResource(AppIcons.satisfaction1),
                                                     contentDescription = null,
                                                     tint = Color.Unspecified

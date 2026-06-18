@@ -1,21 +1,27 @@
 package com.example.edit
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -40,12 +45,10 @@ import com.example.style.component.AppButton
 import com.example.style.component.AppTopAppBar
 import com.example.style.icon.AppIcons
 import com.example.style.theme.AppTheme
+import com.example.style.theme.outLineGrey
 import com.example.ui.DiaryCardItem
 import com.example.ui.SelectSatisfaction
 import com.example.ui.toIcon
-import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.layout.Arrangement
 
 private data class FilterItem(
     val text: String,
@@ -57,11 +60,11 @@ private data class FilterItem(
 fun EditScreen(
     viewModel: EditViewModel = hiltViewModel(),
     date: String,
-    satisfaction: Satisfaction,
+    selectedEmotion: String?,
     onNavigateToHome: () -> Unit
 ) {
-    LaunchedEffect(date) {
-        viewModel.loadDiary(date, satisfaction)
+    LaunchedEffect(date, selectedEmotion) {
+        viewModel.loadDiary(date, selectedEmotion)
     }
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val emotionUiState by viewModel.emotionUiState.collectAsStateWithLifecycle()
@@ -98,7 +101,7 @@ internal fun EditScreen(
     onDeActiveEmotion: (Int) -> Unit,
     onDeleteDiaryCard: (Long) -> Unit,
     onNavigateToHome: () -> Unit,
-    onSaveDiary: () -> Unit,
+    onSaveDiary: (() -> Unit) -> Unit,
     onResetEmotionFilter: () -> Unit,
 ) {
     var showSatisfactionDialog by remember { mutableStateOf(false) }
@@ -114,21 +117,46 @@ internal fun EditScreen(
     //일기 카드 삭제 확인 창
     if (showDeleteCardDialog) {
         Dialog(onDismissRequest = { showDeleteCardDialog = false }) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White,
+                )
             ) {
-                Card {
-                    Text(text = "카드를 삭제하시겠습니까??")
-                    AppButton(onClick = {
-                        onDeleteDiaryCard(longClickedCard)
-                        longClickedCard = 0L
-                        showDeleteCardDialog = false
-                    }) {
-                        Text(text = "확인")
-                    }
-                    AppButton(onClick = { showDeleteCardDialog = false }) {
-                        Text(text = "취소")
+                Column(
+                    modifier = Modifier
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ){
+                    Text(text = "카드를 삭제하시겠습니까?")
+                    Row(
+                        modifier = Modifier
+                            .padding(top = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(20.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                onDeleteDiaryCard(longClickedCard)
+                                longClickedCard = 0L
+                                showDeleteCardDialog = false
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = outLineGrey,
+                                contentColor = Color.Black
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(text = "확인", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Button(
+                            onClick = { showDeleteCardDialog = false },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = outLineGrey,
+                                contentColor = Color.Black
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(text = "취소", style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
             }
@@ -138,23 +166,46 @@ internal fun EditScreen(
 
     //감정 비활성화 확인 창
     if (showDeActiveEmotionDialog) {
-        Dialog(
-            onDismissRequest = { showDeActiveEmotionDialog = false }
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+        Dialog(onDismissRequest = { showDeActiveEmotionDialog = false }) {
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White,
+                )
             ) {
-                Card {
-                    Text(text = "감정을 비활성화하시겠습니까?")
-                    AppButton(onClick = {
-                        onDeActiveEmotion(longClickedEmotion)
-                        showDeActiveEmotionDialog = false
-                    }) {
-                        Text(text = "확인")
-                    }
-                    AppButton(onClick = { showDeActiveEmotionDialog = false }) {
-                        Text(text = "취소")
+                Column(
+                    modifier = Modifier
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ){
+                    Text(text = "감정을 비활성화하시겠습니까?", style = MaterialTheme.typography.bodyMedium)
+                    Row(
+                        modifier = Modifier
+                            .padding(top = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(20.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                onDeActiveEmotion(longClickedEmotion)
+                                showDeActiveEmotionDialog = false
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = outLineGrey,
+                                contentColor = Color.Black
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(text = "확인", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Button(
+                            onClick = { showDeActiveEmotionDialog = false },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = outLineGrey,
+                                contentColor = Color.Black
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(text = "취소", style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
             }
@@ -216,13 +267,13 @@ internal fun EditScreen(
             containerColor = Color.White,
             title = { Text(text = editUiState.selectDate) },
             onClick = {
-                onSaveDiary()
-                onNavigateToHome()
+                onSaveDiary{ onNavigateToHome() }
+
             },
             actions = {
                 IconButton(onClick = { showSatisfactionDialog = true }) {
                     Icon(
-                        modifier = Modifier.size(40.dp),
+                        modifier = Modifier.width(40.dp),
                         painter = painterResource(editUiState.satisfaction.toIcon()),
                         contentDescription = null,
                         tint = Color.Unspecified
@@ -284,8 +335,8 @@ internal fun EditScreen(
             ) {
                 AppButton(
                     onClick = {
-                        onSaveDiary()
-                        onNavigateToHome()
+                        onSaveDiary{ onNavigateToHome() }
+
                     }
                 ) {
                     Text(text = "저장하기")

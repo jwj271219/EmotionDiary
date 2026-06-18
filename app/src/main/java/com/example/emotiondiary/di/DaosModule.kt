@@ -1,14 +1,14 @@
 package com.example.emotiondiary.di
 
+import com.example.database.AppDatabase
+import com.example.database.dao.DiaryCardDao
+import com.example.database.dao.DiaryDao
+import com.example.database.dao.EmotionDao
+import com.example.database.dao.SummaryDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import com.example.database.AppDatabase
-import com.example.database.dao.DiaryDao
-import com.example.database.dao.EmotionDao
-import com.example.database.dao.DiaryCardDao
-import com.example.database.dao.SummaryDao
 
 
 @Module
