@@ -46,6 +46,8 @@ fun Calendar(
     dateCellContent: @Composable (LocalDate) -> Unit = {},
     onSwipeNext: () -> Unit,
     onSwipePrev: () -> Unit,
+    periodShortcut: @Composable () -> Unit = {},
+    content: @Composable () -> Unit = {},
 ){
     val startIndex = currentYearMonth.atDay(1).dayOfWeek.value%7
     val dateCount = currentYearMonth.lengthOfMonth()
@@ -80,32 +82,38 @@ fun Calendar(
         //달력
         Card(
             elevation = CardDefaults.cardElevation(1.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White)
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            modifier = Modifier.width(326.dp)
         ) {
             Column(
                 modifier = Modifier.padding(start = 12.dp, top = 4.dp, end = 12.dp, bottom = 12.dp)
             ) {
 
                 //날짜 선택 창 버튼
-                Button(
-                    onClick = onMonthClick,
-                    shape = RectangleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                        contentColor = Color.Black,
-                    ),
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                ) {
-                    Text(
-                        text = "${currentYearMonth.monthValue}월",
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(end = 12.dp)
-                    )
-                    Icon(
-                        painter = painterResource(AppIcons.arrowDown),
-                        contentDescription = null,
-                        modifier = Modifier.size(12.dp)
-                    )
+                Row(){
+                    Button(
+                        onClick = onMonthClick,
+                        shape = RectangleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = Color.Black,
+                        ),
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                    ) {
+                        Text(
+                            text = "${currentYearMonth.monthValue}월",
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(end = 12.dp)
+                        )
+                        Icon(
+                            painter = painterResource(AppIcons.arrowDown),
+                            contentDescription = null,
+                            modifier = Modifier.size(12.dp)
+                        )
+                    }
+                    Row(modifier = Modifier.weight(1f)) {
+                        periodShortcut()
+                    }
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy((-1).dp)) {
@@ -170,6 +178,7 @@ fun Calendar(
                         }
                     }
                 }
+                content()
             }
         }
     }

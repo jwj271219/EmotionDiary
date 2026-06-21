@@ -41,10 +41,10 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     onNavigateToEdit: (String, String?) -> Unit,
 ){
-    val homeUiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     HomeScreen(
-        homeUiState = homeUiState,
+        uiState = uiState,
         onNavigateToEdit = onNavigateToEdit,
         onCreateDiary = viewModel::createDiary,
         onUpdateCurrentYearMonth = viewModel::updateCurrentYearMonth,
@@ -54,7 +54,7 @@ fun HomeScreen(
 
 @Composable
 internal fun HomeScreen(
-    homeUiState: HomeUiState,
+    uiState: HomeUiState,
     onNavigateToEdit: (String, String?) -> Unit,
     onCreateDiary: (String, Satisfaction, () -> Unit) -> Unit,
     onUpdateCurrentYearMonth: (YearMonth) -> Unit,
@@ -69,7 +69,7 @@ internal fun HomeScreen(
     if(showWheelPicker) {
         Dialog(onDismissRequest = { showWheelPicker = false },){
             YearMonthWheelPicker(
-                currentYearMonth = homeUiState.currentYearMonth,
+                currentYearMonth = uiState.currentYearMonth,
                 onSelect = { year, month ->
                     showWheelPicker = false
                     onUpdateCurrentYearMonth(YearMonth.of(year, month))
@@ -108,7 +108,7 @@ internal fun HomeScreen(
         }
     }
 
-    Column() {
+    Column(modifier = Modifier.background(backgroundBlue)) {
         AppTopAppBar(
             title = {},
             isBackButton = false,
@@ -119,25 +119,26 @@ internal fun HomeScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .background(backgroundBlue)
                 .padding(top = 24.dp)
         ) {
-            val satisfactionMap = remember(homeUiState.dateCell) {
-                homeUiState.dateCell.associate {
+            val satisfactionMap = remember(uiState.dateCell) {
+                uiState.dateCell.associate {
                     LocalDate.parse(it.date) to it.satisfaction
                 }
             }
 
             Calendar(
-                currentYearMonth = homeUiState.currentYearMonth,
+                currentYearMonth = uiState.currentYearMonth,
                 onDateClick = { date ->
-                    val satisfaction = satisfactionMap[date]
+                    if(LocalDate.now() >= date ){
+                        val satisfaction = satisfactionMap[date]
 
-                    if (satisfaction != null) {
-                        onNavigateToEdit(date.toString(), null)
-                    } else {
-                        selectedDate = date.toString()
-                        showSatisfactionDialog = true
+                        if (satisfaction != null) {
+                            onNavigateToEdit(date.toString(), null)
+                        } else {
+                            selectedDate = date.toString()
+                            showSatisfactionDialog = true
+                        }
                     }
                 },
                 onMonthClick = { showWheelPicker = true },
@@ -152,53 +153,56 @@ internal fun HomeScreen(
                         )
                     }
                 },
-                onSwipeNext = { onUpdateCurrentYearMonth(homeUiState.currentYearMonth.plusMonths(1)) },
-                onSwipePrev = { onUpdateCurrentYearMonth(homeUiState.currentYearMonth.minusMonths(1)) },
+                onSwipeNext = { onUpdateCurrentYearMonth(uiState.currentYearMonth.plusMonths(1)) },
+                onSwipePrev = { onUpdateCurrentYearMonth(uiState.currentYearMonth.minusMonths(1)) },
             )
-            Card(
-                modifier = Modifier
-                    .width(326.dp)
-                    .padding(top = 24.dp),
-                elevation = CardDefaults.cardElevation(1.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White)
-            ){
-                Column(
-                    modifier = Modifier.padding(12.dp)
-                ){
-                    Box(modifier = Modifier.padding(bottom = 8.dp)){
-                        Text(
-                            text = homeUiState.recommendEmotionGuide.emotionName,
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    }
-                    Text(
-                        text = homeUiState.recommendEmotionGuide.description,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        text = homeUiState.recommendEmotionGuide.question,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    AppButton(
-                        modifier = Modifier.padding(top = 8.dp),
-                        onClick = {
-                            if (satisfactionMap[LocalDate.now()] == null) {
-                                selectedDate = LocalDate.now().toString()
-                                selectedEmotion = homeUiState.recommendEmotionGuide.emotionName
-                                showSatisfactionDialog = true
-                            } else {
-                                onNavigateToEdit(
-                                    LocalDate.now().toString(),
-                                    homeUiState.recommendEmotionGuide.emotionName
-                                )
-                                onUpdateRecommendEmotionGuide()
-                            }
-                        },
+            Box(modifier = Modifier.weight(1f)){
+                Card(
+                    modifier = Modifier
+                        .width(326.dp)
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 88.dp),
+                    elevation = CardDefaults.cardElevation(1.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp)
                     ) {
+                        Box(modifier = Modifier.padding(bottom = 8.dp)) {
+                            Text(
+                                text = uiState.recommendEmotionGuide.emotionName,
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                        }
                         Text(
-                            text = "일기 쓰기",
-                            style = MaterialTheme.typography.bodyLarge,
+                            text = uiState.recommendEmotionGuide.description,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
+                        Text(
+                            text = uiState.recommendEmotionGuide.question,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        AppButton(
+                            modifier = Modifier.padding(top = 8.dp),
+                            onClick = {
+                                if (satisfactionMap[LocalDate.now()] == null) {
+                                    selectedDate = LocalDate.now().toString()
+                                    selectedEmotion = uiState.recommendEmotionGuide.emotionName
+                                    showSatisfactionDialog = true
+                                } else {
+                                    onNavigateToEdit(
+                                        LocalDate.now().toString(),
+                                        uiState.recommendEmotionGuide.emotionName
+                                    )
+                                    onUpdateRecommendEmotionGuide()
+                                }
+                            },
+                        ) {
+                            Text(
+                                text = "일기 쓰기",
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
                     }
                 }
             }
@@ -214,7 +218,7 @@ internal fun HomeScreen(
 @Composable
 private fun HomeScreenPreview(){
     HomeScreen(
-        homeUiState = HomeUiState(),
+        uiState = HomeUiState(),
         onNavigateToEdit = { _, _ -> },
         onCreateDiary = { _, _, _ -> },
         onUpdateCurrentYearMonth = {},

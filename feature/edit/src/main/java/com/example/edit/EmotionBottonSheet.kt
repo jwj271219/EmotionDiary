@@ -1,5 +1,7 @@
 package com.example.edit
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,11 +43,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import coil.compose.AsyncImage
 import com.example.model.EmotionCategory
 import com.example.style.component.AppButton
 import com.example.style.icon.AppIcons
@@ -57,6 +61,8 @@ import com.example.style.theme.outLineGrey
 import com.example.style.theme.positiveRed
 import com.example.ui.CollapsibleBar
 import com.example.ui.EmotionItem
+import java.io.File
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,6 +78,7 @@ fun EmotionBottomSheet(
     onShowDeActiveEmotionDialog: (Int) -> Unit,
     onResetEmotionState: () -> Unit,
     onToggleFold: () -> Unit,
+    currentCategory: EmotionCategory? = null
 ){
     val sheetState = rememberModalBottomSheetState(
             skipPartiallyExpanded = true
@@ -102,7 +109,6 @@ fun EmotionBottomSheet(
                         columns = GridCells.Fixed(4),
                         modifier = Modifier.fillMaxSize()
                     ) {
-
                         //새 감정 버튼
                         item {
                             Column(
@@ -132,7 +138,8 @@ fun EmotionBottomSheet(
                             EmotionItem(
                                 emotion = item.emotion,
                                 onClick = { currentEmotion = item.emotion.emotionName },
-                                onLongClick = { onShowDeActiveEmotionDialog(item.emotion.emotionId) }
+                                onLongClick = { onShowDeActiveEmotionDialog(item.emotion.emotionId) },
+                                selected = currentEmotion == item.emotion.emotionName
                             )
                         }
                     }
@@ -188,7 +195,7 @@ fun EmotionBottomSheet(
                                 }
                             },
                             singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().padding(4.dp)
                         )
                     }
 
@@ -198,53 +205,64 @@ fun EmotionBottomSheet(
                         horizontalArrangement = Arrangement.spacedBy(1.dp)
                     ){
                         Button(
-                            shape = RoundedCornerShape(2.dp),
+                            shape = RoundedCornerShape(4.dp),
                             contentPadding = PaddingValues(0.dp),
                             onClick = { onFilter(null) },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = backgroundBlue,
+                                containerColor = if (currentCategory == null) backgroundBlue else backgroundBlue.copy(alpha = 0.5f),
                                 contentColor = Color.Black
                             ),
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .weight(1f)
+                                .weight(1f),
+                            elevation = ButtonDefaults.buttonElevation(
+                               if(currentCategory == null) 0.dp else 1.dp,
+                            )
                         ) { Text(text = "전체", style = MaterialTheme.typography.bodySmall) }
                         Button(
-                            shape = RoundedCornerShape(2.dp),
+                            shape = RoundedCornerShape(4.dp),
                             contentPadding = PaddingValues(0.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = positiveRed,
+                                containerColor = if (currentCategory == EmotionCategory.Positive) positiveRed else positiveRed.copy(alpha = 0.5f),
                                 contentColor = Color.Black
                             ),
                             onClick = { onFilter(EmotionCategory.Positive) },
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .weight(1f)
+                                .weight(1f),
+                            elevation = ButtonDefaults.buttonElevation(
+                                if(currentCategory == EmotionCategory.Positive) 0.dp else 1.dp,
+                            )
                         ) { Text(text = "긍정", style = MaterialTheme.typography.bodySmall) }
                         Button(
-                            shape = RoundedCornerShape(2.dp),
+                            shape = RoundedCornerShape(4.dp),
                             contentPadding = PaddingValues(0.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = neutralYellow,
+                                containerColor = if(currentCategory == EmotionCategory.Neutral) neutralYellow else neutralYellow.copy(alpha = 0.5f),
                                 contentColor = Color.Black
                             ),
                             onClick = { onFilter(EmotionCategory.Neutral) },
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .weight(1f)
+                                .weight(1f),
+                            elevation = ButtonDefaults.buttonElevation(
+                                if(currentCategory == EmotionCategory.Neutral) 0.dp else 1.dp,
+                            )
                         ) { Text(text = "중립", style = MaterialTheme.typography.bodySmall) }
                         Button(
-                            shape = RoundedCornerShape(2.dp),
+                            shape = RoundedCornerShape(4.dp),
+                            contentPadding = PaddingValues(0.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = negativeGrey,
+                                containerColor = if(currentCategory == EmotionCategory.Negative) negativeGrey else negativeGrey.copy(alpha = 0.5f),
                                 contentColor = Color.Black
                             ),
-                            contentPadding = PaddingValues(0.dp),
-                            border = BorderStroke(4.dp, negativeGrey),
                             onClick = { onFilter(EmotionCategory.Negative) },
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .weight(1f)
+                                .weight(1f),
+                            elevation = ButtonDefaults.buttonElevation(
+                                if(currentCategory == EmotionCategory.Negative) 0.dp else 1.dp,
+                            )
                         ) { Text(text = "부정", style = MaterialTheme.typography.bodySmall) }
                     }
                 }
@@ -256,11 +274,22 @@ fun EmotionBottomSheet(
 @Composable
 fun AddEmotionDialog(
     onDismiss: () -> Unit,
-    onAddEmotion: (String, EmotionCategory) -> Unit
+    onAddEmotion: (String, EmotionCategory, String?) -> Unit
 ) {
     var emotionName by remember { mutableStateOf("") }
     var emotionCategory: EmotionCategory? by remember { mutableStateOf(null) }
-    var emotionImage by remember { mutableStateOf<Int?>(null) }
+    var emotionImage by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val image = emotionImage
+    val imagePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            val savedPath = copyEmotionImageToInternalStorage(context, uri)
+            emotionImage = "file:$savedPath"
+        }
+    }
+
     val textBoxWidth = 64.dp
     val textBoxHeight = 32.dp
     val imageButtonSize = 44.dp
@@ -285,7 +314,7 @@ fun AddEmotionDialog(
                         modifier = Modifier
                             .size(width = textBoxWidth, height = textBoxHeight)
                             .padding(4.dp),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.CenterStart
                     ){
                         Text(text = "감정 이름", style = MaterialTheme.typography.bodySmall)
                     }
@@ -293,7 +322,8 @@ fun AddEmotionDialog(
                         modifier = Modifier
                             .border(BorderStroke(1.dp, Color.Black))
                             .height(textBoxHeight)
-                            .fillMaxWidth(),
+                            .fillMaxWidth()
+                            .padding(4.dp),
                         textStyle = MaterialTheme.typography.bodySmall,
                         value = emotionName,
                         onValueChange = { if (it.length <= 10) emotionName = it },
@@ -306,29 +336,52 @@ fun AddEmotionDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp, bottom = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
-                        onClick = { emotionCategory = EmotionCategory.Positive },
+                        shape = RoundedCornerShape(4.dp),
+                        contentPadding = PaddingValues(0.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = positiveRed,
+                            containerColor = if (emotionCategory == EmotionCategory.Positive) positiveRed else positiveRed.copy(alpha = 0.5f),
                             contentColor = Color.Black
+                        ),
+                        onClick = { emotionCategory = EmotionCategory.Positive },
+                        modifier = Modifier
+                            .height(36.dp)
+                            .weight(1f),
+                        elevation = ButtonDefaults.buttonElevation(
+                            if(emotionCategory == EmotionCategory.Positive) 0.dp else 1.dp,
                         )
                     ) { Text(text = "긍정", style = MaterialTheme.typography.bodySmall) }
-
                     Button(
-                        onClick = { emotionCategory = EmotionCategory.Neutral },
+                        shape = RoundedCornerShape(4.dp),
+                        contentPadding = PaddingValues(0.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = neutralYellow,
+                            containerColor = if(emotionCategory == EmotionCategory.Neutral) neutralYellow else neutralYellow.copy(alpha = 0.5f),
                             contentColor = Color.Black
+                        ),
+                        onClick = { emotionCategory = EmotionCategory.Neutral },
+                        modifier = Modifier
+                            .height(36.dp)
+                            .weight(1f),
+                        elevation = ButtonDefaults.buttonElevation(
+                            if(emotionCategory == EmotionCategory.Neutral) 0.dp else 1.dp,
                         )
                     ) { Text(text = "중립", style = MaterialTheme.typography.bodySmall) }
 
                     Button(
-                        onClick = { emotionCategory = EmotionCategory.Negative },
+                        shape = RoundedCornerShape(4.dp),
+                        contentPadding = PaddingValues(0.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = negativeGrey,
+                            containerColor = if(emotionCategory == EmotionCategory.Negative) negativeGrey else negativeGrey.copy(alpha = 0.5f),
                             contentColor = Color.Black
+                        ),
+                        onClick = { emotionCategory = EmotionCategory.Negative },
+                        modifier = Modifier
+                            .height(36.dp)
+                            .weight(1f),
+                        elevation = ButtonDefaults.buttonElevation(
+                            if(emotionCategory == EmotionCategory.Negative) 0.dp else 1.dp,
                         )
                     ) { Text(text = "부정", style = MaterialTheme.typography.bodySmall) }
                 }
@@ -358,9 +411,10 @@ fun AddEmotionDialog(
                                 .border(1.dp, Color.Black),
                             contentAlignment = Alignment.Center
                         ) {
-                            if (emotionImage != null) {
-                                Icon(
-                                    painter = painterResource(emotionImage!!),
+
+                            if (image != null) {
+                                AsyncImage(
+                                    model = File(context.filesDir, image.removePrefix("file:")),
                                     contentDescription = null,
                                     modifier = Modifier.fillMaxSize()
                                 )
@@ -372,18 +426,20 @@ fun AddEmotionDialog(
                                 )
                             }
                         }
+//                        IconButton(
+//                            onClick = {},
+//                            modifier = Modifier.size(imageButtonSize),
+//                        ) {
+//                            Icon(
+//                                painter = painterResource(AppIcons.selectEmotionImage),
+//                                contentDescription = null,
+//                                modifier = Modifier.fillMaxSize()
+//                            )
+//                        }
                         IconButton(
-                            onClick = {},
-                            modifier = Modifier.size(imageButtonSize),
-                        ) {
-                            Icon(
-                                painter = painterResource(AppIcons.selectEmotionImage),
-                                contentDescription = null,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
-                        IconButton(
-                            onClick = {},
+                            onClick = {
+                                imagePickerLauncher.launch("image/*")
+                            },
                             modifier = Modifier
                                 .size(imageButtonSize),
                             shape = RoundedCornerShape(2.dp)
@@ -411,7 +467,8 @@ fun AddEmotionDialog(
                     onClick = {
                         onAddEmotion(
                             emotionName,
-                            emotionCategory!!
+                            emotionCategory!!,
+                            emotionImage
                         )
                         onDismiss()
                     }

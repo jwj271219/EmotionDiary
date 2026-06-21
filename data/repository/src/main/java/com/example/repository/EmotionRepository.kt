@@ -12,9 +12,11 @@ import kotlinx.coroutines.flow.map
 
 interface EmotionRepository{
     fun getActiveEmotions(): Flow<List<Emotion>>
-    suspend fun addEmotion(name: String, category: EmotionCategory)
+    suspend fun addEmotion(name: String, category: EmotionCategory, image: String?)
     suspend fun deActiveEmotion(emotionId: Int)
-
+    fun getDeActiveEmotions(): Flow<List<Emotion>>
+    suspend fun activeEmotion(emotionId: Int)
+    suspend fun getEmotionsByNames(emotionNames: List<String>): List<Emotion>
 }
 
 class EmotionRepositoryImpl @Inject constructor(
@@ -30,14 +32,14 @@ class EmotionRepositoryImpl @Inject constructor(
 
 
     //감정 추가
-    override suspend fun addEmotion(name: String, category: EmotionCategory) {
+    override suspend fun addEmotion(name: String, category: EmotionCategory, image: String?) {
         emotionDao.insertEmotion(
             Emotion(
                 emotionId = 0,
                 emotionName = name,
                 category = category,
                 isActive = true,
-                image = null,
+                image = image,
                 createdTime = System.currentTimeMillis(),
                 updatedTime = System.currentTimeMillis(),
             ).asEntity(synced = false)
@@ -48,5 +50,19 @@ class EmotionRepositoryImpl @Inject constructor(
     //감정 데이터의 is_active = 0으로 변경
     override suspend fun deActiveEmotion(emotionId: Int) {
         emotionDao.deActiveEmotion(emotionId)
+    }
+
+    override fun getDeActiveEmotions(): Flow<List<Emotion>> {
+        return emotionDao.getDeActiveEmotions().map { list ->
+            list.map { entity -> entity.asExternalModel() }
+        }
+    }
+
+    override suspend fun activeEmotion(emotionId: Int) {
+        emotionDao.activeEmotion(emotionId)
+    }
+
+    override suspend fun getEmotionsByNames(emotionNames: List<String>): List<Emotion> {
+        return emotionDao.getEmotionsByNames(emotionNames).map { it.asExternalModel() }
     }
 }

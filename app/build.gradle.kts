@@ -71,10 +71,14 @@ dependencies {
     implementation(project(":core:style"))
     implementation(project(":core:ui"))
     implementation(project(":data:database"))
+    implementation(project(":data:network"))
     implementation(project(":data:repository"))
     implementation(project(":feature:home"))
     implementation(project(":feature:edit"))
     implementation(project(":feature:diaryScroll"))
+    implementation(project(":feature:summary"))
+    implementation(project(":feature:setting"))
+
     //room
     val room_version = "2.8.4"
     implementation("androidx.room:room-runtime:$room_version")
@@ -87,4 +91,9 @@ dependencies {
     ksp("com.google.dagger:hilt-android-compiler:2.57.1")
     //serialize
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    //retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }

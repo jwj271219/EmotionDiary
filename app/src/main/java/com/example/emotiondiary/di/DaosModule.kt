@@ -4,7 +4,7 @@ import com.example.database.AppDatabase
 import com.example.database.dao.DiaryCardDao
 import com.example.database.dao.DiaryDao
 import com.example.database.dao.EmotionDao
-import com.example.database.dao.SummaryDao
+import com.example.database.dao.SummaryCardDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -32,5 +32,5 @@ internal object DaoModule {
     @Provides
     fun providesSummaryDao(
         database: AppDatabase,
-    ): SummaryDao = database.summaryDao()
+    ): SummaryCardDao = database.summaryCardDao()
 }

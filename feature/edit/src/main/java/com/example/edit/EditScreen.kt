@@ -66,12 +66,12 @@ fun EditScreen(
     LaunchedEffect(date, selectedEmotion) {
         viewModel.loadDiary(date, selectedEmotion)
     }
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val editUiState by viewModel.uiState.collectAsStateWithLifecycle()
     val emotionUiState by viewModel.emotionUiState.collectAsStateWithLifecycle()
 
 
     EditScreen(
-        editUiState = uiState,
+        editUiState = editUiState,
         emotionUiState = emotionUiState,
         onUpdateDiaryCard = viewModel::updateDiaryCard,
         onUpdateSatisfaction = viewModel::updateSatisfaction,
@@ -96,7 +96,7 @@ internal fun EditScreen(
     onUpdateSatisfaction: (Satisfaction) -> Unit,
     onUpdateSearchQuery: (String) -> Unit,
     onCreateDiaryCard: (String, String) -> Unit,
-    onAddEmotion: (String, EmotionCategory) -> Unit,
+    onAddEmotion: (String, EmotionCategory, String?) -> Unit,
     onFilter: (EmotionCategory?) -> Unit,
     onDeActiveEmotion: (Int) -> Unit,
     onDeleteDiaryCard: (Long) -> Unit,
@@ -259,16 +259,16 @@ internal fun EditScreen(
                 onResetEmotionFilter()
                 isEmotionBarFolded = true
             },
+            currentCategory = emotionUiState.currentCategory
         )
     }
 
     Column(modifier = Modifier.background(Color.White)){
         AppTopAppBar(
             containerColor = Color.White,
-            title = { Text(text = editUiState.selectDate) },
+            title = { Text(text = editUiState.selectDate, style = MaterialTheme.typography.headlineMedium) },
             onClick = {
                 onSaveDiary{ onNavigateToHome() }
-
             },
             actions = {
                 IconButton(onClick = { showSatisfactionDialog = true }) {
@@ -358,13 +358,13 @@ private fun EditScreenPreView() {
             onUpdateSatisfaction = {},
             onUpdateSearchQuery = {},
             onCreateDiaryCard = { _, _ -> },
-            onAddEmotion = { _, _ -> },
             onFilter = {},
             onDeActiveEmotion = {},
             onDeleteDiaryCard = {},
             onNavigateToHome = {},
             onSaveDiary = {},
-            onResetEmotionFilter = {}
+            onResetEmotionFilter = {},
+            onAddEmotion = {_, _, _ -> }
         )
     }
 }

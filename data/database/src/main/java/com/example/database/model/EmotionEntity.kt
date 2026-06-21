@@ -17,7 +17,7 @@ data class EmotionEntity(
     val isActive: Boolean,
     @ColumnInfo(name = "emotion_name")
     val emotionName: String,
-    val image: Int?,
+    val image: String?,
     val category: String,
     @ColumnInfo(name = "created_time")
     val createdTime: Long,

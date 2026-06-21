@@ -41,26 +41,26 @@ object DatabaseModule {
                             updated_time,
                             synced
                         )VALUES
-                        (1, '기쁨', NULL, 'Positive', $now, $now, 1),
-                        (1, '행복', NULL, 'Positive', $now, $now, 1),
-                        (1, '설렘', NULL, 'Positive', $now, $now, 1),
-                        (1, '신남', NULL, 'Positive', $now, $now, 1),
-                        (1, '감사', NULL, 'Positive', $now, $now, 1),
-                        (1, '뿌듯함', NULL, 'Positive', $now, $now, 1),
-                        (1, '인상적임', NULL, 'Positive', $now, $now, 1),
+                        (1, '기쁨', 'default:joy', 'Positive', $now, $now, 1),
+                        (1, '행복', 'default:happiness', 'Positive', $now, $now, 1),
+                        (1, '설렘', 'default:excitement', 'Positive', $now, $now, 1),
+                        (1, '신남', 'default:energized', 'Positive', $now, $now, 1),
+                        (1, '감사', 'default:gratitude', 'Positive', $now, $now, 1),
+                        (1, '뿌듯함', 'default:proud', 'Positive', $now, $now, 1),
+                        (1, '인상적임', 'default:impressed', 'Positive', $now, $now, 1),
 
-                        (1, '평온', NULL, 'Neutral', $now, $now, 1),
-                        (1, '복잡함', NULL, 'Neutral', $now, $now, 1),
-                        (1, '그냥그럼', NULL, 'Neutral', $now, $now, 1),
+                        (1, '평온', 'default:calm', 'Neutral', $now, $now, 1),
+                        (1, '복잡함', 'default:complicated', 'Neutral', $now, $now, 1),
+                        (1, '그냥그럼', 'default:so_so', 'Neutral', $now, $now, 1),
 
-                        (1, '슬픔', NULL, 'Negative', $now, $now, 1),
-                        (1, '화남', NULL, 'Negative', $now, $now, 1),
-                        (1, '불안', NULL, 'Negative', $now, $now, 1),
-                        (1, '우울', NULL, 'Negative', $now, $now, 1),
-                        (1, '짜증', NULL, 'Negative', $now, $now, 1),
-                        (1, '두려움', NULL, 'Negative', $now, $now, 1),
-                        (1, '불쾌', NULL, 'Negative', $now, $now, 1),
-                        (1, '당황', NULL, 'Negative', $now, $now, 1)
+                        (1, '슬픔', 'default:sadness', 'Negative', $now, $now, 1),
+                        (1, '화남', 'default:anger', 'Negative', $now, $now, 1),
+                        (1, '불안', 'default:anxiety', 'Negative', $now, $now, 1),
+                        (1, '우울', 'default:depressed', 'Negative', $now, $now, 1),
+                        (1, '짜증', 'default:annoyed', 'Negative', $now, $now, 1),
+                        (1, '두려움', 'default:fear', 'Negative', $now, $now, 1),
+                        (1, '불쾌', 'default:discomfort', 'Negative', $now, $now, 1),
+                        (1, '당황', 'default:embarrassed', 'Negative', $now, $now, 1)
                     """.trimIndent()
                 )
                 db.execSQL(

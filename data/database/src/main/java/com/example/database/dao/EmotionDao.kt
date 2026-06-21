@@ -17,4 +17,13 @@ interface EmotionDao {
 
     @Query("UPDATE emotion SET is_active = 0 WHERE emotion_id = :emotionId")
     suspend fun deActiveEmotion(emotionId: Int)
+
+    @Query("SELECT * FROM emotion WHERE is_active = 0 ORDER BY created_time DESC")
+    fun getDeActiveEmotions(): Flow<List<EmotionEntity>>
+
+    @Query("UPDATE emotion SET is_active = 1 WHERE emotion_id = :emotionId")
+    suspend fun activeEmotion(emotionId: Int)
+
+    @Query("SELECT * FROM emotion WHERE emotion_name IN (:emotionNames)")
+    suspend fun getEmotionsByNames(emotionNames: List<String>): List<EmotionEntity>
 }

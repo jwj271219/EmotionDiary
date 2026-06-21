@@ -61,4 +61,6 @@ dependencies {
     //preview
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
+    //coil
+    implementation("io.coil-kt:coil-compose:2.7.0")
 }

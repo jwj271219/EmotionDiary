@@ -28,12 +28,7 @@ data class DiaryScrollUiState(
     val searchQuery: String = "",
     val randomDiaries: List<Diary> = emptyList(),
     val isRandomLoading: Boolean = false,
-)
-
-data class DiaryPagingQuery(
-    val sortOrder: SortOrder,
-    val filteredSatisfaction: Satisfaction?,
-    val searchQuery: String
+    val randomRefreshKey: Int = 0,
 )
 
 @HiltViewModel
@@ -46,24 +41,16 @@ class DiaryScrollViewModel @Inject constructor(
     //일기 가져오기
     val diaries: Flow<PagingData<Diary>> =
         uiState
-            //불필요한 flow생성 방지
-            .map {
-                DiaryPagingQuery(
-                    sortOrder = it.sortOrder,
-                    filteredSatisfaction = it.filteredSatisfaction,
-                    searchQuery = it.searchQuery,
-                )
-            }
-            //재입력 무시
+            .map { Triple(it.sortOrder, it.filteredSatisfaction, it.searchQuery) }
             .distinctUntilChanged()
-            .flatMapLatest {
-                if (it.sortOrder == SortOrder.RANDOM){
+            .flatMapLatest { (sortOrder, satisfaction, searchQuery) ->
+                if (sortOrder == SortOrder.RANDOM){
                     flowOf(PagingData.empty())
                 } else{
                     diaryRepository.getDiariesPaged(
-                        sortOrder = it.sortOrder,
-                        satisfaction = it.filteredSatisfaction,
-                        searchQuery = it.searchQuery,
+                        sortOrder = sortOrder,
+                        satisfaction = satisfaction,
+                        searchQuery = searchQuery,
                     )
                 }
             }
@@ -109,6 +96,7 @@ class DiaryScrollViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     randomDiaries = randomDiaries,
+                    randomRefreshKey = it.randomRefreshKey + 1,
                     isRandomLoading = false
                 )
             }

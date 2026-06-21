@@ -50,16 +50,15 @@ interface DiaryDao {
         searchQuery: String,
     ): PagingSource<Int, DiaryWithDiaryCardsEntity>
 
-    @Transaction
     @Query("""
-        SELECT * FROM diary
-        WHERE (:satisfaction IS NULL OR satisfaction = :satisfaction)
-        ORDER BY RANDOM()
-        LIMIT 10
-    """)
-    suspend fun getRandomDiaries(
+    SELECT * FROM diary
+    WHERE (:satisfaction IS NULL OR satisfaction = :satisfaction)
+    ORDER BY RANDOM()
+    LIMIT 10
+""")
+    suspend fun getRandomDiaryEntities(
         satisfaction: Int?,
-    ): List<DiaryWithDiaryCardsEntity>
+    ): List<DiaryEntity>
 
 
     @Query("SELECT satisfaction FROM diary WHERE date = :date")

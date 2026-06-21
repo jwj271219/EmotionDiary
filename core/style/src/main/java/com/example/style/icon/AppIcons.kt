@@ -8,7 +8,6 @@ object AppIcons {
     val arrowDown = R.drawable.icon_arrow_down
     val arrowFold = R.drawable.icon_arrow_fold
     val delete = R.drawable.icon_delete
-    val fold = R.drawable.icon_fold
     val lockFingerprint = R.drawable.icon_lock_fingerprint
     val lockPinChange = R.drawable.icon_lock_pinchange
     val lockPin = R.drawable.icon_lock_pinsetting
@@ -28,4 +27,25 @@ object AppIcons {
     val summaryCalendar = R.drawable.icon_summary_calendar
     val selectEmotionImage = R.drawable.icon_select_emotion_image
     val selectCameraImage = R.drawable.icon_select_camera_image
+    val joy = R.drawable.joy
+    val happiness = R.drawable.happiness
+    val excitement = R.drawable.excitement
+    val energized = R.drawable.energized
+    val gratitude = R.drawable.gratitude
+    val proud = R.drawable.proud
+    val impressed = R.drawable.impressed
+
+    val calm = R.drawable.calm
+    val complicated = R.drawable.complicated
+    val soSo = R.drawable.so_so
+
+    val sadness = R.drawable.sadness
+    val anger = R.drawable.anger
+    val anxiety = R.drawable.anxiety
+    val depressed = R.drawable.depressed
+    val annoyed = R.drawable.annoyed
+    val fear = R.drawable.fear
+    val discomfort = R.drawable.discomfort
+    val embarrassed = R.drawable.embarrassed
+    val queryReset = R.drawable.icon_query_reset
 }

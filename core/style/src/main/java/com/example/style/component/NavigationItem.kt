@@ -51,7 +51,7 @@ fun AppNavigationBar(
     NavigationBar(
         modifier = modifier
             .fillMaxWidth()
-            .height(54.dp),
+            .height(72.dp),
         containerColor = bottomBarBlue,
         content = content,
         windowInsets = WindowInsets(0)

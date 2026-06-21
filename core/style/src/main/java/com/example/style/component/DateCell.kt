@@ -25,12 +25,14 @@ import com.example.style.theme.outLineGrey
 fun DateCell(
     date: Int,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onClick: () -> Unit,
     border: BorderStroke? = BorderStroke(1.dp, outLineGrey),
     containerColor: Color = Color.White,
     dateCellContent: @Composable () -> Unit = {}
 ){
     Button(
+        enabled = enabled,
         onClick = onClick,
         modifier = modifier.size(44.dp),
         shape = RectangleShape,

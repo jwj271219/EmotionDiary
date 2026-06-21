@@ -11,12 +11,16 @@ import androidx.navigation.navArgument
 import com.example.diaryscroll.DiaryScrollScreen
 import com.example.edit.EditScreen
 import com.example.home.HomeScreen
+import com.example.setting.DeActiveEmotionScreen
+import com.example.setting.SettingScreen
+import com.example.summary.SummaryScreen
 
 const val HOME_ROUTE = "home"
 const val EDIT_ROUTE = "edit/{date}?emotionName={emotionName}"
 const val DIARY_SCROLL_ROUTE = "diaryScroll"
 const val SUMMARY_ROUTE = "summary"
 const val SETTING_ROUTE = "setting"
+const val DEACTIVE_EMOTION_ROUTE = "deActiveEmotion"
 
 
 @Composable
@@ -71,6 +75,23 @@ fun AppNavGraph(
         }
         composable(route = DIARY_SCROLL_ROUTE) {
             DiaryScrollScreen()
+        }
+        composable(route = SUMMARY_ROUTE) {
+            SummaryScreen()
+        }
+        composable(route = SETTING_ROUTE) {
+            SettingScreen(
+                onNavigateToDeActiveEmotion = {
+                    navController.navigate(DEACTIVE_EMOTION_ROUTE)
+                }
+            )
+        }
+        composable(route = DEACTIVE_EMOTION_ROUTE) {
+            DeActiveEmotionScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }

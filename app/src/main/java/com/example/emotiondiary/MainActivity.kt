@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
                                 .weight(1f)
                         )
 
-                        if (currentRoute != EDIT_ROUTE) {
+                        if (currentRoute != EDIT_ROUTE && currentRoute != DEACTIVE_EMOTION_ROUTE) {
                             AppBottomBar(
                                 isHomeSelected = currentRoute == HOME_ROUTE,
                                 isDiaryScrollSelected = currentRoute == DIARY_SCROLL_ROUTE,
@@ -67,8 +67,24 @@ class MainActivity : ComponentActivity() {
                                         restoreState = true
                                     }
                                 },
-                                onNavigateSummary = {},
-                                onNavigateSetting = {},
+                                onNavigateSummary = {
+                                    navController.navigate(SUMMARY_ROUTE) {
+                                        popUpTo(HOME_ROUTE) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                onNavigateSetting = {
+                                    navController.navigate(SETTING_ROUTE) {
+                                        popUpTo(HOME_ROUTE) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
                                 onCheckTodayDiary = {}
                             )
                         }

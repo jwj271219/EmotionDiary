@@ -38,7 +38,6 @@ fun AppBottomBar(
                     modifier = Modifier.size(36.dp),
                     painter = painterResource(AppIcons.navigationHome),
                     contentDescription = null,
-                    tint = imageGrey
                 )
             }
         )
@@ -50,7 +49,6 @@ fun AppBottomBar(
                     modifier = Modifier.size(36.dp),
                     painter = painterResource(AppIcons.navigationDiaryScroll),
                     contentDescription = null,
-                    tint = imageGrey
                 )
             }
         )
@@ -76,7 +74,6 @@ fun AppBottomBar(
                     modifier = Modifier.size(36.dp),
                     painter = painterResource(AppIcons.navigationSummary),
                     contentDescription = null,
-                    tint = imageGrey
                 )
             }
         )
@@ -88,7 +85,6 @@ fun AppBottomBar(
                     modifier = Modifier.size(36.dp),
                     painter = painterResource(AppIcons.navigationSetting),
                     contentDescription = null,
-                    tint = imageGrey
                 )
             }
         )

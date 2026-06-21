@@ -127,13 +127,26 @@ class DiaryRepositoryImpl @Inject constructor(
 
 
     //랜덤으로 10개 일기 가져오기(만족도 필터링 포함)
-    override  suspend fun  getRandomDiaries(
+    override suspend fun getRandomDiaries(
         satisfaction: Satisfaction?,
     ): List<Diary> {
-        return diaryDao.getRandomDiaries(
+        val diaries = diaryDao.getRandomDiaryEntities(
             satisfaction = satisfaction?.value
-        ).map { entity ->
-            entity.asExternalModel()
+        )
+
+        val dates = diaries.map { it.date }
+
+        if (dates.isEmpty()) return emptyList()
+
+        val cardsByDate = diaryCardDao.getDiaryCardsByDates(dates)
+            .groupBy { it.date }
+
+        return diaries.map { diary ->
+            diary.asExternalModel().copy(
+                diaryCard = cardsByDate[diary.date]
+                    .orEmpty()
+                    .map { it.asExternalModel() }
+            )
         }
     }
 

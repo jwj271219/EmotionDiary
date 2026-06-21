@@ -18,84 +18,34 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.example.model.Emotion
 import com.example.model.EmotionCategory
 import com.example.style.theme.AppTheme
 import com.example.style.theme.backgroundBlue
 import com.example.style.theme.buttonBlue
 import com.example.style.theme.outLineGrey
+import java.io.File
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EmotionItem(
     emotion: Emotion,
     onClick: () -> Unit,
     onLongClick: () -> Unit = {},
     selected: Boolean = false,
-){
-    val buttonSize = 52.dp
-    val cornerRadius = 8.dp
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ){
-        Box(
-            modifier = Modifier
-                .combinedClickable(
-                    onClick = onClick,
-                    onLongClick = onLongClick,
-                )
-                .size(buttonSize)
-                .clip(RoundedCornerShape(cornerRadius),)
-                .border(
-                    1.dp,
-                    if (selected) buttonBlue else outLineGrey,
-                    RoundedCornerShape(cornerRadius),
-                )
-                .background(if (selected) backgroundBlue else Color.White)
-        ){
-            if(emotion.image != null){
-                Icon(
-                    painter = painterResource(emotion.image!!),
-                    contentDescription = null,
-                    tint = Color.Unspecified,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(4.dp)
-                )
-            }
-        }
-
-        Text(
-            text = emotion.emotionName,
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
+) {
+    EmotionIconItem(
+        emotionName = emotion.emotionName,
+        image = emotion.image,
+        onClick = onClick,
+        onLongClick = onLongClick,
+        selected = selected,
+    )
 }
-
-@Preview
-@Composable
-private fun EmotionItemPreview(){
-    AppTheme {
-        EmotionItem(
-            emotion = Emotion(
-                emotionId = 1,
-                isActive = true,
-                emotionName = "기쁨",
-                image = null,
-                category = EmotionCategory.Positive,
-                createdTime = 0,
-                updatedTime = 0
-            ),
-            onClick = {},
-            selected = true,
-        )
-    }
-}
-
 
 
 

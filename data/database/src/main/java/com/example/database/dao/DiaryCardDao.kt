@@ -6,6 +6,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.example.database.model.DiaryCardEntity
+import com.example.database.model.DiaryEntity
+import kotlinx.coroutines.flow.Flow
 
 
 @Dao
@@ -22,5 +24,15 @@ interface DiaryCardDao {
     @Query("DELETE FROM diary_card WHERE diary_card_id = :cardId")
     suspend fun deleteDiaryCard(cardId: Long)
 
+    @Query("""
+    SELECT * FROM diary_card
+    WHERE date IN (:dates)
+    ORDER BY created_time ASC
+""")
+    suspend fun getDiaryCardsByDates(
+        dates: List<String>,
+    ): List<DiaryCardEntity>
 
+    @Query("SELECT * FROM diary_card WHERE date BETWEEN :startDate AND :endDate")
+    suspend fun getDiaryCardsByDateRange(startDate: String, endDate: String): List<DiaryCardEntity>
 }

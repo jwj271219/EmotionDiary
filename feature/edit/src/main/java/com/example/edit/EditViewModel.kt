@@ -143,12 +143,12 @@ class EditViewModel @Inject constructor(
 
 
     //감정 추가
-    fun addEmotion(name: String, category: EmotionCategory) {
+    fun addEmotion(name: String, category: EmotionCategory, image: String?) {
         if (name.startsWith(" ")) return
         if (_emotionUiState.value.allEmotions.any { it.emotion.emotionName == name }) return
 
         viewModelScope.launch {
-            emotionRepository.addEmotion(name, category)
+            emotionRepository.addEmotion(name, category, image)
         }
     }
 

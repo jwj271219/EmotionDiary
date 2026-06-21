@@ -55,6 +55,7 @@ dependencies {
     //project
     implementation(project(":core:model"))
     implementation(project(":data:database"))
+    implementation(project(":data:network"))
     //hilt
     implementation("com.google.dagger:hilt-android:2.57.1")
     ksp("com.google.dagger:hilt-android-compiler:2.57.1")
